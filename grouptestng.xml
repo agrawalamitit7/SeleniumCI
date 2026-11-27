@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Master Automation Suite" parallel="none">
+    
+    <!-- Global Parameter accessible by any test class -->
+    <parameter name="browser" value="Chrome" />
+
+    <test name="Smoke and Regression Execution">
+        <groups>
+            <run>
+                <!-- Include only tests tagged with these groups -->
+                <include name="smoke" />
+                <include name="regression" />
+                <!-- Exclude broken or environment-specific tests -->
+                <exclude name="broken" />
+            </run>
+        </groups>
+        
+        <classes>
+            <!-- Define the test classes to scan for annotations -->
+            <class name="com.automation.tests.UserAutomationTest" />
+        </classes>
+    </test>
+    
+</suite>
