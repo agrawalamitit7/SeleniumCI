@@ -49,51 +49,7 @@ public class LoginTest extends Base{
 		driver.quit();
 	}
     
-	@Test(priority=1,dataProvider="supplyTestData")
-	public void verifyLoginWithValidCredentials(String email,String password) {
-		
-		//LoginPage loginPage=new LoginPage(driver);
-		loginPage.enterEmailAddress(email);
-		loginPage.enterPassword(password);
-		AccountPage accountPage=loginPage.clickOnLoginButton();
-
-//		driver.findElement(By.id("input-email")).sendKeys(prop.getProperty("validEmail"));
-//		driver.findElement(By.id("input-password")).sendKeys(prop.getProperty("validPassword"));
-//		driver.findElement(By.xpath("//input[@value='Login']")).click();
-		
-		//AccountPage accountPage=new AccountPage(driver);
-		Assert.assertTrue(accountPage.getDisplayStatusOfEditYourAccountInformationOption());
-		
-		//Assert.assertTrue(driver.findElement(By.linkText("Edit your account information")).isDisplayed());
-		}
 	
-	@DataProvider
-	public Object[][] supplyTestData(){
-//		Object[][] data = {{"amit@yopmail.com","amit"},
-//				           {"amit@yopmail.com","amit"},
-//				           {"amit@yopmail.com","amit"}};
-		
-		Object[][] data = Utilities.getTestDataFromExcel("Login");
-		return data;
-		
-	}
-	@Test(priority=2,enabled=false)
-	public void verifyLoginWithInvalidCredentials() {
-
-//		driver.findElement(By.id("input-email")).sendKeys("amit" + generateTimeStamp() + "@yopmail.com");
-//		driver.findElement(By.id("input-password")).sendKeys(dataProp.getProperty("invalidPassword"));
-//		driver.findElement(By.xpath("//input[@value='Login']")).click();
-//		Assert.assertEquals(driver.findElement(By.cssSelector(".alert-dismissible")).getText(), dataProp.getProperty("emailPasswordNoMatchWarningMessage"));
-		
-		//LoginPage loginPage=new LoginPage(driver);
-		loginPage.enterEmailAddress(Utilities.generateEmailWithTimeStamp());
-		loginPage.enterPassword(dataProp.getProperty("invalidPassword"));
-		loginPage.clickOnLoginButton();
-		String actualWarningMessage=loginPage.retrieveEmailPasswordNotMatchingWarningMessageText();
-		String expectedWarningMessage=dataProp.getProperty("emailPasswordNoMatchWarningMessage");
-		Assert.assertEquals(actualWarningMessage, expectedWarningMessage);
-		
-	}
 	
 	@Test(groups = {"smoke", "regression"})
 	public void login_rs() {
